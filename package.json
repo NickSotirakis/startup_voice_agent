@@ -1,0 +1,14 @@
+{
+  "name": "voice-agent-frontend-lint",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only tooling: lints static/*.js. The app itself needs no Node or build step.",
+  "scripts": {
+    "lint": "eslint static"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "globals": "17.13.0"
+  }
+}

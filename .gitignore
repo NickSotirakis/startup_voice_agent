@@ -1,0 +1,9 @@
+.venv/
+.env
+data/
+__pycache__/
+.pytest_cache/
+node_modules/
+.coverage
+.mypy_cache/
+.ruff_cache/

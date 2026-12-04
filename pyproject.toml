@@ -1,0 +1,41 @@
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["original_starter"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes: unused imports/variables, undefined names
+    "I",        # import order
+    "B",        # bugbear: likely bugs
+    "UP",       # modern syntax for the target version
+    "SIM",      # simplifications
+    "ASYNC",    # blocking calls in async code
+    "RUF",      # ruff-specific checks
+]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # German typography (–, „“) is intended, not ambiguous
+    "RUF005",                      # [*a, b] vs a + [b]: style only
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Prompt texts: wrapping would change what the model reads.
+"prompts.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+explicit_package_bases = true
+check_untyped_defs = true
+files = ["*.py", "tests/*.py"]
+
+[[tool.mypy.overrides]]
+# The fakes stand in for the real clients by duck typing; check the app code strictly.
+module = ["tests.*"]
+check_untyped_defs = false
+disable_error_code = ["annotation-unchecked"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "original_starter/*", "check_apis.py"]
