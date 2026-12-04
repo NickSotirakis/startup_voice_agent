@@ -1,0 +1,345 @@
+{
+  "description": "Fiktive Startup-Personas zum Testen des Voice Agents. Spiele den Gründer: beginne mit 'opening', antworte pro Thema zuerst mit der 'vage'-Antwort (der Agent sollte genau einmal nachhaken) und dann mit der 'konkret'-Antwort. 'expected_profile' entspricht schemas.StartupProfile und zeigt, was am Ende gespeichert werden sollte. Alle Firmen und Personen sind erfunden – außer 'explaino': diese Persona beruht auf öffentlichen Angaben (Quellen in 'based_on', eigene Annahmen in 'assumptions').",
+  "startups": [
+    {
+      "id": "werkbuch",
+      "test_focus": "Standardfall: kooperativer Gründer, klare Zahlen nach einer Nachfrage",
+      "persona": "Gründerin Jana Albers, ruhig, strukturiert, beantwortet Nachfragen präzise.",
+      "opening": "Hallo, ich bin Jana von Werkbuch. Wir bauen eine Buchhaltungs-KI für Handwerksbetriebe.",
+      "answers": {
+        "team": {
+          "vage": "Wir sind ein kleines, starkes Team.",
+          "konkret": "Wir sind zu dritt: ich war fünf Jahre Steuerberaterin, mein Mitgründer Tobias war Lead Engineer bei einem Fintech, und dazu kommen zwei Werkstudenten."
+        },
+        "product": {
+          "vage": "Das Produkt läuft schon ganz gut.",
+          "konkret": "Seit März live: Belege per Foto, automatische Kontierung und DATEV-Export. Die Trefferquote der Kontierung liegt bei 92 Prozent."
+        },
+        "traction": {
+          "vage": "Die Kunden lieben es.",
+          "konkret": "140 zahlende Betriebe, 11.000 Euro MRR, im Schnitt 18 Prozent Wachstum pro Monat, Churn unter zwei Prozent."
+        },
+        "market": {
+          "vage": "Der Markt ist riesig.",
+          "konkret": "In Deutschland gibt es rund eine Million Handwerksbetriebe. Wir zielen auf die 300.000 mit 3 bis 20 Mitarbeitern. Wettbewerber sind Lexoffice und sevDesk, die sind aber nicht auf Handwerk spezialisiert."
+        },
+        "funding": {
+          "vage": "Wir wollen bald eine Runde machen.",
+          "konkret": "Wir planen eine Seed-Runde über 2,5 Millionen Euro im ersten Quartal, bei rund 12 Millionen Pre-Money. Ein Business Angel hat 250.000 zugesagt. Das Geld geht in Vertrieb und zwei Entwickler, Runway 24 Monate."
+        }
+      },
+      "expected_profile": {
+        "startup_name": "Werkbuch",
+        "sector": "B2B SaaS / Fintech",
+        "stage": "Seed",
+        "team": "3 Gründer/Kernteam: Jana Albers (Ex-Steuerberaterin), Tobias (Ex-Lead-Engineer Fintech), plus 2 Werkstudenten",
+        "product": "Buchhaltungs-KI für Handwerksbetriebe, live seit März: Belegfoto, automatische Kontierung (92 % Trefferquote), DATEV-Export",
+        "traction": "140 zahlende Betriebe, 11.000 € MRR, ~18 % MoM Wachstum, Churn < 2 %",
+        "market": "~1 Mio. Handwerksbetriebe in DE, Fokus auf ~300.000 mit 3–20 Mitarbeitern",
+        "competition": "Lexoffice, sevDesk; Differenzierung durch Handwerks-Spezialisierung",
+        "funding_need": "2,5 Mio. € für Vertrieb und zwei Entwickler, 24 Monate Runway",
+        "planned_round": "Seed, Q1, ~12 Mio. € Pre-Money, 250.000 € von einem Business Angel zugesagt",
+        "next_step": "Pitch Deck und Kennzahlen zusenden",
+        "summary": "Werkbuch bietet eine spezialisierte Buchhaltungs-KI für Handwerksbetriebe. Das Produkt ist live und hat 140 zahlende Kunden mit 11.000 € MRR. Das Team kombiniert Steuer- und Fintech-Erfahrung. Geplant ist eine Seed-Runde über 2,5 Mio. €.",
+        "open_questions": []
+      }
+    },
+    {
+      "id": "kelpwerk",
+      "test_focus": "Pre-Revenue Deep Tech: Traktion besteht nur aus LOIs und Piloten, Agent soll nicht endlos nach Umsatz bohren",
+      "persona": "Gründer Malte Sievers, Meeresbiologe, sehr begeistert, schweift gern in Technik ab.",
+      "opening": "Moin, Malte hier von Kelpwerk. Wir machen Verpackungsfolie aus Seetang, komplett kompostierbar.",
+      "answers": {
+        "team": {
+          "vage": "Wir kommen alle aus der Forschung.",
+          "konkret": "Zwei Gründer: ich habe in Kiel über Algen promoviert, meine Mitgründerin Leonie war Werksleiterin bei einem Folienhersteller. Insgesamt sind wir sechs Leute, uns fehlt noch jemand für Vertrieb."
+        },
+        "product": {
+          "vage": "Die Technologie funktioniert.",
+          "konkret": "Wir haben eine Pilotanlage mit 200 Kilo Folie pro Tag. Die Folie ist in zwölf Wochen kompostierbar. Serienreife erwarten wir in 18 Monaten."
+        },
+        "traction": {
+          "vage": "Viele große Marken sind interessiert.",
+          "konkret": "Noch kein Umsatz. Wir haben drei Letters of Intent von Lebensmittelherstellern über zusammen 1,2 Millionen Euro Jahresvolumen und einen bezahlten Pilot mit einem Biomarkt."
+        },
+        "market": {
+          "vage": "Plastik muss weg, das betrifft alle.",
+          "konkret": "Der europäische Markt für flexible Lebensmittelverpackungen liegt bei rund 15 Milliarden Euro. Wettbewerber sind PLA-Folien und andere Algen-Startups, wir sind aber bei Feuchtigkeitsbarriere und Kosten besser."
+        },
+        "funding": {
+          "vage": "Wir brauchen ordentlich Kapital.",
+          "konkret": "Seed über 4 Millionen Euro, davon 1,5 Millionen als Fördermittel über EIC beantragt. Das Geld geht in die zweite Anlage. Lead-Investor suchen wir noch."
+        }
+      },
+      "expected_profile": {
+        "startup_name": "Kelpwerk",
+        "sector": "Climate Tech / Materialien",
+        "stage": "Pre-Seed bis Seed, Pilotanlage, pre-revenue",
+        "team": "2 Gründer: Malte Sievers (Promotion Algenforschung), Leonie (Ex-Werksleiterin Folienhersteller); 6 Personen, Vertrieb fehlt",
+        "product": "Kompostierbare Verpackungsfolie aus Seetang; Pilotanlage 200 kg/Tag, kompostierbar in 12 Wochen, Serienreife in ~18 Monaten",
+        "traction": "Kein Umsatz; 3 LOIs (1,2 Mio. € Jahresvolumen), ein bezahlter Pilot mit einem Biomarkt",
+        "market": "Flexible Lebensmittelverpackungen in Europa, ~15 Mrd. €",
+        "competition": "PLA-Folien, andere Algen-Startups; Vorteil bei Feuchtigkeitsbarriere und Kosten",
+        "funding_need": "4 Mio. € für die zweite Anlage, davon 1,5 Mio. € EIC-Förderung beantragt",
+        "planned_round": "Seed, Lead-Investor noch offen",
+        "next_step": "Technisches Datenblatt und LOIs teilen",
+        "summary": "Kelpwerk entwickelt kompostierbare Folie aus Seetang und betreibt eine Pilotanlage. Es gibt noch keinen Umsatz, aber drei LOIs und einen bezahlten Pilot. Gesucht werden 4 Mio. € Seed, teils über Fördermittel.",
+        "open_questions": [
+          "Bewertung der Runde",
+          "Produktionskosten pro Kilo im Vergleich zu PLA",
+          "Besetzung Vertrieb"
+        ]
+      }
+    },
+    {
+      "id": "pflegeplan",
+      "test_focus": "Ausweichender Gründer: bleibt bei Traktion und Finanzierung auch nach Nachfrage vage; Agent soll nach einer Nachfrage weitergehen und es unter open_questions vermerken",
+      "persona": "Gründer Kerem Yıldız, charmant, redet viel, vermeidet konkrete Zahlen.",
+      "opening": "Hi, Kerem von Pflegeplan. Wir digitalisieren die Schichtplanung in der Pflege.",
+      "answers": {
+        "team": {
+          "vage": "Ein super Team, alle hochmotiviert.",
+          "konkret": "Wir sind zwei Gründer, ich komme aus dem Vertrieb bei einem HR-Software-Anbieter, mein Partner ist Pfleger und hat Informatik nebenher studiert. Dazu drei Freelancer."
+        },
+        "product": {
+          "vage": "Die App ist fertig.",
+          "konkret": "Eine App für Pflegeheime, die Dienstpläne automatisch erstellt und Tauschwünsche der Pflegekräfte berücksichtigt. Seit zwei Monaten im Testbetrieb."
+        },
+        "traction": {
+          "vage": "Es läuft wirklich gut, viele Heime testen.",
+          "konkret": "Wie gesagt, das entwickelt sich sehr positiv, genaue Zahlen würde ich lieber im nächsten Gespräch zeigen."
+        },
+        "market": {
+          "vage": "Pflege ist ein Riesenthema.",
+          "konkret": "Es gibt rund 16.000 Pflegeheime in Deutschland. Konkurrenz sind Vivendi und klassische Excel-Pläne, wir sind mobiler und einfacher."
+        },
+        "funding": {
+          "vage": "Wir sind offen für Gespräche.",
+          "konkret": "Wir schauen, was der Markt hergibt, irgendwas im niedrigen Millionenbereich."
+        }
+      },
+      "expected_profile": {
+        "startup_name": "Pflegeplan",
+        "sector": "HealthTech / B2B SaaS",
+        "stage": "MVP im Testbetrieb",
+        "team": "2 Gründer: Kerem Yıldız (Ex-Vertrieb HR-Software), Mitgründer (Pfleger mit Informatikstudium); 3 Freelancer",
+        "product": "App zur automatischen Dienstplanung in Pflegeheimen inkl. Tauschwünsche, seit 2 Monaten im Test",
+        "traction": "Unklar – mehrere Heime im Test, keine Zahlen genannt",
+        "market": "~16.000 Pflegeheime in Deutschland",
+        "competition": "Vivendi, Excel; Differenzierung durch Mobilität und Einfachheit",
+        "funding_need": "Unklar – \"niedriger Millionenbereich\"",
+        "planned_round": "Nicht festgelegt",
+        "next_step": "Konkrete Kennzahlen zu Testkunden nachreichen",
+        "summary": "Pflegeplan automatisiert Dienstpläne für Pflegeheime und ist seit zwei Monaten im Testbetrieb. Das Gründerteam vereint Vertrieb und Pflegepraxis. Zu Traktion und Finanzierungsbedarf blieben die Angaben vage.",
+        "open_questions": [
+          "Anzahl Testkunden und Conversion",
+          "Konkreter Kapitalbedarf",
+          "Art und Timing der Runde"
+        ]
+      }
+    },
+    {
+      "id": "lexmatch",
+      "test_focus": "Websuche: Gründer nennt einen Wettbewerber und eine Behauptung, die der Agent prüfen kann; Barge-in: der Gründer unterbricht lange Fragen",
+      "persona": "Gründerin Dr. Sophie Brandt, Juristin, schnell, unterbricht den Agenten gern.",
+      "opening": "Guten Tag, Sophie Brandt von LexMatch. Wir prüfen Verträge mit KI für den Mittelstand.",
+      "answers": {
+        "team": {
+          "vage": "Juristen und Techies.",
+          "konkret": "Drei Gründer: ich war acht Jahre Anwältin in einer Großkanzlei, dazu ein ML-Engineer und ein ehemaliger Produktmanager. Wir sind zwölf Leute."
+        },
+        "product": {
+          "vage": "Wir haben ein starkes Produkt.",
+          "konkret": "Eine Plattform, die Lieferanten- und NDAs prüft, Risiken markiert und Gegenvorschläge formuliert. Live seit einem Jahr, ISO-27001-Zertifizierung läuft."
+        },
+        "traction": {
+          "vage": "Wir wachsen schnell.",
+          "konkret": "65 Unternehmenskunden, 900.000 Euro ARR, Net Revenue Retention von 125 Prozent."
+        },
+        "market": {
+          "vage": "Jedes Unternehmen hat Verträge.",
+          "konkret": "Wir zielen auf Mittelständler ohne große Rechtsabteilung, in der DACH-Region etwa 80.000 Firmen. Größter Wettbewerber ist Harvey, die fokussieren sich aber auf Kanzleien, nicht auf Unternehmen."
+        },
+        "funding": {
+          "vage": "Series A steht an.",
+          "konkret": "Series A über 10 Millionen Euro im Sommer, Ziel-Bewertung 45 Millionen. Wir sprechen mit drei VCs, ein Term Sheet erwarten wir bis Ende des Monats."
+        }
+      },
+      "expected_profile": {
+        "startup_name": "LexMatch",
+        "sector": "LegalTech / B2B SaaS",
+        "stage": "Series A",
+        "team": "3 Gründer: Dr. Sophie Brandt (Ex-Großkanzlei), ML-Engineer, Ex-Produktmanager; 12 Mitarbeitende",
+        "product": "KI-Vertragsprüfung für Lieferantenverträge und NDAs mit Risikomarkierung und Gegenvorschlägen; live seit 1 Jahr, ISO 27001 in Arbeit",
+        "traction": "65 Unternehmenskunden, 900.000 € ARR, NRR 125 %",
+        "market": "Mittelstand ohne große Rechtsabteilung, ~80.000 Firmen in DACH",
+        "competition": "Harvey (Fokus Kanzleien); LexMatch fokussiert Unternehmen",
+        "funding_need": "10 Mio. €",
+        "planned_round": "Series A im Sommer, Ziel-Bewertung 45 Mio. €, Gespräche mit 3 VCs, Term Sheet bis Monatsende erwartet",
+        "next_step": "Datenraum-Zugang anfragen",
+        "summary": "LexMatch bietet KI-gestützte Vertragsprüfung für den Mittelstand und erzielt 900.000 € ARR mit 65 Kunden. Das Team verbindet Kanzlei- und ML-Erfahrung. Geplant ist eine Series A über 10 Mio. € im Sommer.",
+        "open_questions": [
+          "Verwendung der Mittel"
+        ]
+      }
+    },
+    {
+      "id": "radlogistik",
+      "test_focus": "Ideenphase: Solo-Gründer ohne Produkt; Agent soll Entwicklungsstand korrekt als Idee/Konzept erfassen und fehlende Teammitglieder thematisieren",
+      "persona": "Gründer Felix Hartmann, Student, unsicher, kurze Antworten.",
+      "opening": "Äh, hallo, ich bin Felix. Ich habe eine Idee für Lastenrad-Logistik auf der letzten Meile.",
+      "answers": {
+        "team": {
+          "vage": "Erstmal nur ich.",
+          "konkret": "Im Moment nur ich, ich studiere Wirtschaftsingenieurwesen im Master. Ich suche einen technischen Mitgründer für die Routing-Software."
+        },
+        "product": {
+          "vage": "Ist noch in Planung.",
+          "konkret": "Es gibt ein Konzept und eine Klickstrecke in Figma. Idee: Mikro-Depots in Parkhäusern, von dort fahren Lastenräder Pakete aus."
+        },
+        "traction": {
+          "vage": "Ein paar Leute fanden es gut.",
+          "konkret": "Ich habe mit zwölf lokalen Händlern gesprochen, vier würden einen Test machen. Unterschrieben ist noch nichts."
+        },
+        "market": {
+          "vage": "Paketlieferung boomt.",
+          "konkret": "Ich fange in Leipzig an. Wettbewerber wären die großen Paketdienste und Startups wie Onomotion, ich will aber nur die Software und die Depots machen, nicht die Räder bauen."
+        },
+        "funding": {
+          "vage": "Weiß ich noch nicht genau.",
+          "konkret": "Ich möchte ein EXIST-Gründerstipendium beantragen und vielleicht 150.000 Euro Pre-Seed von Angels für den ersten Standort."
+        }
+      },
+      "expected_profile": {
+        "startup_name": "noch ohne Namen (Lastenrad-Logistik)",
+        "sector": "Logistik / Mobilität",
+        "stage": "Idee / Konzept",
+        "team": "Solo-Gründer Felix Hartmann (Master Wirtschaftsingenieurwesen); sucht technischen Mitgründer",
+        "product": "Konzept und Figma-Klickstrecke: Mikro-Depots in Parkhäusern mit Lastenrad-Auslieferung und Routing-Software",
+        "traction": "Gespräche mit 12 lokalen Händlern, 4 testbereit, nichts unterschrieben",
+        "market": "Letzte-Meile-Logistik, Start in Leipzig",
+        "competition": "Große Paketdienste, Onomotion; Fokus auf Software und Depots statt Fahrzeuge",
+        "funding_need": "~150.000 € für den ersten Standort",
+        "planned_round": "EXIST-Stipendium plus Pre-Seed von Business Angels",
+        "next_step": "Technischen Mitgründer finden und Pilot mit Händlern starten",
+        "summary": "Felix Hartmann plant Mikro-Depots für Lastenrad-Logistik in Leipzig und ist in der Konzeptphase. Er ist Solo-Gründer und sucht einen technischen Mitgründer. Finanzierung soll über EXIST und einen kleinen Pre-Seed erfolgen.",
+        "open_questions": [
+          "Firmenname",
+          "Unit Economics pro Lieferung"
+        ]
+      }
+    },
+    {
+      "id": "solarsense",
+      "test_focus": "Englisches Gespräch (Einstellung language=en) und Gründer, der Themen von sich aus vorwegnimmt; Agent soll bereits Gesagtes nicht erneut fragen",
+      "persona": "Founder Priya Nair, ex-consultant, gives a full pitch in her first answer.",
+      "opening": "Hi, I'm Priya from SolarSense. We do predictive maintenance for solar parks. We're four people, live with 30 parks and about 600k ARR, and we're raising a 6 million Series A.",
+      "answers": {
+        "team": {
+          "vage": "As I said, a strong team.",
+          "konkret": "Four founders: I was at McKinsey energy practice, our CTO did a PhD on drone imaging, plus two engineers from a large inverter maker."
+        },
+        "product": {
+          "vage": "It's AI for solar.",
+          "konkret": "Drones and inverter data detect faulty panels before they lose yield. Customers recover about 3 percent of annual output. Live for 18 months."
+        },
+        "traction": {
+          "vage": "Growing nicely.",
+          "konkret": "30 parks under contract, 600k euros ARR, doubled in the last 12 months, two pilots with utilities."
+        },
+        "market": {
+          "vage": "Solar is huge.",
+          "konkret": "Europe has over 250 gigawatts installed. Competitors are Raptor Maps and in-house O&M teams; we combine drone and inverter data, they mostly do one."
+        },
+        "funding": {
+          "vage": "Series A, as mentioned.",
+          "konkret": "6 million euro Series A in Q2, for sales in Spain and Italy and the product team. An existing angel will follow on."
+        }
+      },
+      "expected_profile": {
+        "startup_name": "SolarSense",
+        "sector": "Climate Tech / Energy SaaS",
+        "stage": "Series A",
+        "team": "4 founders: Priya Nair (ex-McKinsey energy), CTO with PhD in drone imaging, two engineers from an inverter manufacturer",
+        "product": "Predictive maintenance for solar parks using drone and inverter data; ~3 % yield recovered; live 18 months",
+        "traction": "30 parks under contract, €600k ARR, 2x YoY, 2 utility pilots",
+        "market": "European solar, >250 GW installed",
+        "competition": "Raptor Maps, in-house O&M; differentiation by combining drone and inverter data",
+        "funding_need": "€6M for sales in Spain and Italy and the product team",
+        "planned_round": "Series A in Q2, existing angel following on",
+        "next_step": "Send deck and customer references",
+        "summary": "SolarSense provides predictive maintenance for solar parks and has €600k ARR across 30 parks. The founding team combines energy consulting and drone imaging expertise. It is raising a €6M Series A in Q2 to expand into Southern Europe.",
+        "open_questions": [
+          "Valuation expectations",
+          "Lead investor"
+        ]
+      }
+    },
+    {
+      "id": "explaino",
+      "test_focus": "Realer Fall nach öffentlichen Angaben: die Hintergrund-Recherche findet echte Treffer (Agent soll sie für gezieltere Fragen nutzen, nicht vorlesen). Zur Finanzierung weicht der Gründer auch nach der Nachfrage aus – der Agent soll das akzeptieren, nicht ein drittes Mal fragen und es als offenen Punkt speichern.",
+      "persona": "Gründer Florian Scherl, jung, schnell, begeistert, spricht gern über Vision und Kundennamen, weniger über Zahlen.",
+      "based_on": [
+        {
+          "title": "EWOR: Startup-Profil explaino",
+          "url": "https://www.ewor.com/startups/explaino"
+        },
+        {
+          "title": "XPLR: MEDIA – Explaino Turns Documents into AI-Powered Videos",
+          "url": "https://www.xplr-media.com/en/xplr-magazine/a-new-approach-to-knowledge-transfer-explaino-turns-documents-into-ai-powered-videos/"
+        },
+        {
+          "title": "explaino – AI based knowledge transfer",
+          "url": "https://www.explaino.ai/"
+        }
+      ],
+      "assumptions": [
+        "Wettbewerber sind in den Quellen nicht genannt; Videoagenturen und KI-Videotools sind eine Annahme.",
+        "Zur Finanzierung ist nichts öffentlich; die ausweichenden Antworten sind für den Test erfunden.",
+        "Stand der Angaben: Oktober 2026."
+      ],
+      "opening": "Hi, ich bin Florian von explaino. Wir machen aus Unternehmensdokumenten in unter zwei Minuten animierte Erklärvideos.",
+      "answers": {
+        "team": {
+          "vage": "Wir sind ein super technisches Team, lauter Top-Leute.",
+          "konkret": "Ich hab mit zwölf programmieren gelernt und das Unternehmen mit achtzehn gegründet. Dazu kommen vier technische Founding Engineers: einer war unter den ersten zehn Mitarbeitern eines KI-Unicorns, ein anderer hat eine Live-Streaming-Plattform auf über zwei Millionen Nutzer skaliert."
+        },
+        "product": {
+          "vage": "Unsere KI macht Wissen einfach verständlich.",
+          "konkret": "Man lädt PDFs, Präsentationen oder Handbücher hoch, und unser eigenes Visualisierungs-Sprachmodell macht daraus animierte Videos mit Diagrammen und Prozessabläufen, im Corporate Design des Kunden. Einsatz vor allem bei Onboarding und Offboarding, IT-Helpdesk und Sales Enablement."
+        },
+        "traction": {
+          "vage": "Große Konzerne arbeiten schon mit uns.",
+          "konkret": "Wir haben 25 zahlende Enterprise-Kunden, zum Beispiel Schneider Electric, die Versicherungskammer Bayern und die Sparkasse, und 356.000 Euro ARR, alles bisher aus Founder-led Sales."
+        },
+        "market": {
+          "vage": "Jedes Unternehmen hat dieses Problem.",
+          "konkret": "Wir sehen einen Markt im zweistelligen Milliardenbereich, getrieben dadurch, dass in den nächsten Jahren Millionen Babyboomer in Rente gehen und ihr Wissen mitnehmen. Wir starten mit Mittelstand und Konzernen in DACH, danach USA. Konkurrenz sind vor allem klassische Videoagenturen und generische KI-Videotools, die aber keine Dokumente strukturieren."
+        },
+        "funding": {
+          "vage": "Wir sprechen gerade mit ein paar Investoren.",
+          "konkret": "Details zur Runde kann ich heute noch nicht teilen, das besprechen wir gern im nächsten Termin. Unser Ziel sind langfristig 100 Millionen ARR."
+        }
+      },
+      "expected_profile": {
+        "startup_name": "explaino",
+        "sector": "B2B SaaS / KI, Wissensmanagement & Corporate Learning",
+        "stage": "nicht besprochen",
+        "team": "Gründer Florian Scherl (Programmieren ab 12, Gründung mit 18) plus 4 technische Founding Engineers (u. a. früher ML-Engineer bei einem KI-Unicorn, Streaming-Plattform auf 2 Mio. Nutzer skaliert)",
+        "product": "KI wandelt Unternehmensdokumente (PDF, Präsentationen, Handbücher) in unter 2 Minuten in animierte Erklärvideos im Corporate Design; eigenes Visualisierungs-Sprachmodell; Use Cases Onboarding/Offboarding, IT-Helpdesk, Sales Enablement",
+        "traction": "25 zahlende Enterprise-Kunden (u. a. Schneider Electric, Versicherungskammer Bayern, Sparkasse), 356.000 € ARR aus Founder-led Sales",
+        "market": "Laut Gründer zweistelliger Milliardenmarkt, Treiber Wissensverlust durch Renteneintritt; Fokus Mittelstand und Konzerne in DACH, später USA",
+        "competition": "Klassische Videoagenturen und generische KI-Videotools; Differenzierung durch Strukturierung von Dokumenten",
+        "funding_need": "nicht besprochen",
+        "planned_round": "nicht besprochen – Gründer wollte Details erst im nächsten Termin teilen",
+        "next_step": "Folgetermin zu Finanzierung und Runde",
+        "summary": "explaino macht mit einem eigenen KI-Modell aus Unternehmensdokumenten animierte Erklärvideos für Onboarding, Offboarding, IT-Support und Vertrieb. Das Team besteht aus dem Gründer und vier technischen Founding Engineers. Mit 25 Enterprise-Kunden und 356.000 € ARR gibt es klare Traktion im DACH-Markt. Zur Finanzierung hat der Gründer noch keine Angaben gemacht.",
+        "open_questions": [
+          "Kapitalbedarf, geplante Runde und Bewertung",
+          "Aktuelle Phase und bisherige Investoren",
+          "Wachstumsrate und Churn"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Startup-Erstgespräch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4e79' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" aria-hidden="true"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/></svg>
+    Startup-Erstgespräch
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Bereiche">
+    <button class="tab active" role="tab" id="tab-talk" aria-controls="view-talk" aria-selected="true" data-view="talk">Gespräch</button>
+    <button class="tab" role="tab" id="tab-history" aria-controls="view-history" aria-selected="false" tabindex="-1" data-view="history">Verlauf</button>
+    <button class="tab" role="tab" id="tab-settings" aria-controls="view-settings" aria-selected="false" tabindex="-1" data-view="settings">Einstellungen</button>
+  </nav>
+</header>
+
+<div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+<main>
+  <!-- Live conversation -->
+  <section id="view-talk" class="view active" role="tabpanel" aria-labelledby="tab-talk">
+    <div class="talk-grid">
+      <div class="panel conversation">
+        <div class="call-bar">
+          <button id="callBtn" class="call-btn">
+            <span class="call-icon" id="callIcon" aria-hidden="true"></span><span id="callLabel">Gespräch starten</span>
+          </button>
+          <div class="state">
+            <div id="orb" class="orb idle"><div class="orb-level" id="orbLevel"></div></div>
+            <div>
+              <div id="stateLabel" class="state-label">Bereit</div>
+              <div id="latency" class="muted small"></div>
+            </div>
+          </div>
+          <!-- Push-to-talk (setting): hold to speak, release to send -->
+          <button id="pttBtn" class="ptt-btn hidden" type="button" aria-pressed="false" aria-keyshortcuts="Space">
+            <span class="ptt-icon" aria-hidden="true"></span><span id="pttLabel">Halten zum Sprechen</span><span class="kbd-hint muted">(Leertaste)</span>
+          </button>
+        </div>
+        <div id="transcript" class="transcript">
+          <div class="empty">Starten Sie das Gespräch – <b id="agentNameHint">der Agent</b> begrüßt Sie und führt durch das Erstgespräch.</div>
+        </div>
+        <!-- Fallback when there is no microphone or speech recognition has trouble -->
+        <form id="textForm" class="text-form" autocomplete="off">
+          <label for="textInput" class="sr-only">Antwort tippen</label>
+          <input id="textInput" placeholder="Oder Antwort tippen …" maxlength="2000" disabled>
+          <button type="submit" class="small-btn" disabled>Senden</button>
+        </form>
+      </div>
+
+      <aside class="panel side">
+        <h3>Gesprächsstand</h3>
+        <div id="dossierHeader" class="muted small">Wird nach der ersten Antwort gefüllt.</div>
+        <ul id="dossier" class="dossier"></ul>
+        <div id="researchBox" class="research hidden">
+          <h3>Web-Recherche <span id="researchStatus" class="chip"></span></h3>
+          <div id="research"></div>
+        </div>
+        <div id="profileBox" class="profile hidden">
+          <h3>Ergebnis <span id="profileSource" class="chip"></span></h3>
+          <dl id="profile"></dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section id="view-history" class="view" role="tabpanel" aria-labelledby="tab-history">
+    <div class="history-grid">
+      <div class="panel">
+        <h3>Vergangene Gespräche</h3>
+        <div class="history-search">
+          <label for="historySearch" class="sr-only">Gespräche durchsuchen</label>
+          <input id="historySearch" type="search" placeholder="Suchen: Startup, Branche, Stichwort …">
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+      <div class="panel" id="historyDetail">
+        <div class="empty">Gespräch auswählen.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="view-settings" class="view" role="tabpanel" aria-labelledby="tab-settings">
+    <form id="settingsForm" class="panel settings">
+      <div class="row">
+        <label>Name des Agents <input name="agent_name" required maxlength="40"></label>
+        <label>Sprache
+          <select name="language"><option value="de">Deutsch</option><option value="en">English</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Tonalität
+          <input name="tone" list="tones">
+          <datalist id="tones">
+            <option value="freundlich-professionell"></option>
+            <option value="locker und nahbar, per Du"></option>
+            <option value="kritisch und direkt wie ein erfahrener VC"></option>
+            <option value="knapp und sachlich"></option>
+          </datalist>
+        </label>
+        <label>Stimme (Cartesia)
+          <select name="voice_id" id="voiceSelect"></select>
+        </label>
+      </div>
+      <label>Begrüßung <span class="muted small">(leer = Standard, {agent_name} wird ersetzt)</span>
+        <textarea name="greeting" rows="2"></textarea>
+      </label>
+      <label>Verabschiedung <span class="muted small">(leer = Standard; wird gesagt, sobald das Ergebnis gespeichert wird)</span>
+        <textarea name="farewell" rows="2"></textarea>
+      </label>
+      <label>Fragenkatalog <span class="muted small">(eine Zeile pro Thema: <code>id | Titel | Inhalte</code>)</span>
+        <textarea name="question_catalog" rows="6" class="mono"></textarea>
+      </label>
+      <div class="row">
+        <label>Max. Nachfragen pro Thema <input type="number" name="max_follow_ups" min="0" max="3"></label>
+        <label class="check"><input type="checkbox" name="barge_in"> Unterbrechen erlauben <span class="muted small">– der Agent verstummt, sobald Sie sprechen; am besten mit Kopfhörern</span></label>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" name="push_to_talk"> Push-to-Talk <span class="muted small">– das Mikrofon ist nur offen, solange Sie den Knopf oder die Leertaste halten; Loslassen schickt die Antwort sofort ab</span></label>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" name="web_research"> Web-Recherche zum Startup <span class="muted small">– sucht im Hintergrund, sobald der Name fällt; der Agent kann auch selbst nachschlagen</span></label>
+      </div>
+      <label>Zusätzliche Anweisungen (System-Prompt)
+        <textarea name="custom_instructions" rows="3" placeholder="z. B. Wir investieren nur in B2B-Software in der DACH-Region."></textarea>
+      </label>
+      <div class="actions">
+        <span id="settingsStatus" class="muted small"></span>
+        <button type="button" id="resetBtn" class="secondary">Standard wiederherstellen</button>
+        <button type="submit">Speichern</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
